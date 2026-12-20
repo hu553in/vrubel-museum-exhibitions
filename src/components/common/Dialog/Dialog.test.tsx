@@ -1,7 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
-import { vi } from 'vitest';
 
 import Dialog from './Dialog';
 
@@ -105,5 +104,51 @@ describe('Dialog', () => {
     expect(screen.getByRole('dialog', { name: 'Hotspot video dialog' })).toBeInTheDocument();
     expect(screen.getByText('Hotspot video description')).toHaveClass('srOnly');
     expect(screen.getByRole('dialog')).toHaveAccessibleDescription('Hotspot video description');
+  });
+
+  it('falls back to the hidden dialog title when labelledBy is empty', () => {
+    render(
+      <Dialog
+        open
+        onClose={vi.fn()}
+        title='Fallback dialog title'
+        panelClassName='dialog-panel'
+        overlayClassName='dialog-overlay'
+        labelledBy=''
+      >
+        <div>Dialog body</div>
+      </Dialog>
+    );
+
+    const hiddenTitle = screen.getByText('Fallback dialog title');
+    const dialog = screen.getByRole('dialog', { name: 'Fallback dialog title' });
+
+    expect(hiddenTitle).toHaveClass('srOnly');
+    expect(hiddenTitle.id).not.toBe('');
+    expect(dialog).toHaveAttribute('aria-labelledby', hiddenTitle.id);
+  });
+
+  it('falls back to the hidden dialog description when describedBy is empty', () => {
+    render(
+      <Dialog
+        open
+        onClose={vi.fn()}
+        title='Fallback dialog title'
+        description='Fallback dialog description'
+        panelClassName='dialog-panel'
+        overlayClassName='dialog-overlay'
+        describedBy=''
+      >
+        <div>Dialog body</div>
+      </Dialog>
+    );
+
+    const hiddenDescription = screen.getByText('Fallback dialog description');
+    const dialog = screen.getByRole('dialog');
+
+    expect(hiddenDescription).toHaveClass('srOnly');
+    expect(hiddenDescription.id).not.toBe('');
+    expect(dialog).toHaveAttribute('aria-describedby', hiddenDescription.id);
+    expect(dialog).toHaveAccessibleDescription('Fallback dialog description');
   });
 });

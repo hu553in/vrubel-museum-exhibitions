@@ -58,4 +58,22 @@ describe('useMediaLoadState', () => {
 
     expect(result.current.loading).toBe(false);
   });
+
+  it('does not resurrect loaded state when resetKey cycles A -> B -> A', () => {
+    const { result, rerender } = renderHook(({ resetKey }) => useMediaLoadState(resetKey), {
+      initialProps: { resetKey: 'first' },
+    });
+
+    act(() => {
+      result.current.handleLoad();
+    });
+
+    expect(result.current.loading).toBe(false);
+
+    rerender({ resetKey: 'second' });
+    expect(result.current.loading).toBe(true);
+
+    rerender({ resetKey: 'first' });
+    expect(result.current.loading).toBe(true);
+  });
 });

@@ -66,7 +66,7 @@ export const getActiveAnimatedVariation = (
   animatedVariations: (SourceSet & { name: string })[] | undefined,
   requestedIndex: number
 ) => {
-  if (!animatedVariations?.length) {
+  if (!animatedVariations || animatedVariations.length === 0) {
     return undefined;
   }
 
@@ -103,7 +103,7 @@ export const getPictureCapabilities = (picture: PictureSceneInput | undefined) =
   const hasAnimatedVariations = Boolean(picture.animatedVariations?.length);
   const hasAnimatedVideo = animatedSources.length > 0;
   const hasMagnifier = Boolean(picture.name && picture.magnifier);
-  const hasImageHotspots = Boolean(picture.preview && picture.name && hotspotViewModels.length);
+  const hasImageHotspots = Boolean(picture.preview && picture.name && hotspotViewModels.length > 0);
   const hasDynamicButtons = Boolean(
     (picture.animatedVariations?.length ?? 0) || (picture.sounds?.length ?? 0)
   );

@@ -1,5 +1,5 @@
 [install]
-minimumReleaseAge = 259200
+minimumReleaseAge = "3d"
 
 [fmt]
 arrowParens = "avoid"
@@ -12,6 +12,80 @@ proseWrap = "always"
 quoteProps = "as-needed"
 semi = true
 singleQuote = true
+sortImports = true
+sortPackageJson = { sortScripts = true }
 tabWidth = 2
 trailingComma = "es5"
 useTabs = false
+
+[lint]
+plugins = ["eslint-plugin-testing-library"]
+reportUnusedDisableDirectives = "error"
+typeAware = true
+
+[lint.categories]
+correctness = "error"
+pedantic = "error"
+perf = "error"
+suspicious = "error"
+
+[lint.rules]
+"import/max-dependencies" = "off"
+"import/no-unassigned-import" = ["error", { allow = ["**/*.css"] }]
+"max-lines-per-function" = "off"
+"no-alert" = "error"
+"no-console" = ["error", { allow = ["error"] }]
+"prefer-const" = "error"
+"react-perf/jsx-no-jsx-as-prop" = "off"
+"react-perf/jsx-no-new-array-as-prop" = "off"
+"react-perf/jsx-no-new-function-as-prop" = "off"
+"react-perf/jsx-no-new-object-as-prop" = "off"
+"react/no-danger" = "error"
+"react/only-export-components" = ["error", { allowConstantExport = true }]
+"react/self-closing-comp" = "error"
+"typescript/ban-ts-comment" = [
+  "error",
+  { minimumDescriptionLength = 3, "ts-check" = false, "ts-expect-error" = "allow-with-description" },
+]
+"typescript/no-explicit-any" = "error"
+"typescript/prefer-readonly-parameter-types" = "off"
+"typescript/return-await" = ["error", "always"]
+"typescript/strict-boolean-expressions" = ["error", { allowNullableString = true }]
+"unicorn/no-useless-undefined" = "off"
+"unicorn/prefer-query-selector" = "off"
+
+[[lint.overrides]]
+files = ["**/*.{test,spec}.{ts,tsx,mts,cts}"]
+
+[lint.overrides.rules]
+"testing-library/await-async-events" = ["error", { eventModule = "userEvent" }]
+"testing-library/await-async-queries" = "error"
+"testing-library/await-async-utils" = "error"
+"testing-library/no-await-sync-events" = ["error", { eventModules = ["fire-event"] }]
+"testing-library/no-await-sync-queries" = "error"
+"testing-library/no-container" = "error"
+"testing-library/no-debugging-utils" = "error"
+"testing-library/no-dom-import" = ["error", "react"]
+"testing-library/no-global-regexp-flag-in-query" = "error"
+"testing-library/no-manual-cleanup" = "error"
+"testing-library/no-promise-in-fire-event" = "error"
+"testing-library/no-render-in-lifecycle" = "error"
+"testing-library/no-unnecessary-act" = "error"
+"testing-library/no-wait-for-multiple-assertions" = "error"
+"testing-library/no-wait-for-side-effects" = "error"
+"testing-library/no-wait-for-snapshot" = "error"
+"testing-library/prefer-find-by" = "error"
+"testing-library/prefer-presence-queries" = "error"
+"testing-library/prefer-query-by-disappearance" = "error"
+"testing-library/prefer-screen-queries" = "error"
+"testing-library/render-result-naming-convention" = "error"
+"typescript/no-unsafe-type-assertion" = "off"
+"typescript/strict-void-return" = "off"
+
+[test]
+coveragePathIgnorePatterns = ["src/setupTests.ts"]
+coverageSkipTestFiles = true
+coverageThreshold = { functions = 0.8, lines = 0.9 }
+environment = "jsdom"
+globals = "vitest"
+preload = ["./src/setupTests.ts"]

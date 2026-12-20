@@ -17,6 +17,7 @@ type MagnifierStateRef = Component & {
 };
 
 const TypedExternalMagnifier =
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- react-magnifier types target React 16/17 JSX.
   ExternalMagnifier as unknown as ComponentClass<ExternalMagnifierProps>;
 
 function Magnifier(props: Props) {

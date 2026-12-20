@@ -1,8 +1,8 @@
 import { renderHook } from '@testing-library/react';
-import { vi } from 'vitest';
 
 import useFittedImageSize from './useFittedImageSize';
 
+// oxlint-disable-next-line typescript/no-floating-promises -- Bun hoists bare vi.mock() calls above imports; void or await breaks hoisting.
 vi.mock('usehooks-ts', () => ({
   useWindowSize: vi.fn(() => ({ width: 1280, height: 720 })),
 }));

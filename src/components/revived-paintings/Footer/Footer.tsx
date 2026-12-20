@@ -7,6 +7,7 @@ import { revivedPaintingsNavLinks } from '@/data/revivedPaintingsNavLinks';
 import useMediaLoadState from '@/hooks/useMediaLoadState';
 
 import logo from './assets/images/logo.svg';
+
 import styles from './style.module.css';
 
 function Footer() {

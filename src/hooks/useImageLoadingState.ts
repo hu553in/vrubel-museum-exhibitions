@@ -9,12 +9,17 @@ const useImageLoadingState = (itemsCount: number) => {
   );
 
   useEffect(() => {
+    // oxlint-disable-next-line react-hooks/no-deriving-state-in-effects, react-hooks/set-state-in-effect -- Reset tracked loading flags when itemsCount changes.
     setLoadingState(createInitialLoadingState(itemsCount));
   }, [itemsCount]);
 
   const markImageAsLoaded = (index: number) => {
     setLoadingState(previousLoadingState => {
-      if (index < 0 || index >= previousLoadingState.length || !previousLoadingState[index]) {
+      if (
+        index < 0 ||
+        index >= previousLoadingState.length ||
+        previousLoadingState[index] !== true
+      ) {
         return previousLoadingState;
       }
 

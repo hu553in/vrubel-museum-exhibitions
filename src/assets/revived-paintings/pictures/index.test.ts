@@ -38,7 +38,7 @@ describe('revived paintings dataset', () => {
   it('keeps valid animated variations when they exist', () => {
     expect(
       pictures.every(({ animatedVariations }) => {
-        if (!animatedVariations?.length) {
+        if (!animatedVariations || animatedVariations.length === 0) {
           return true;
         }
 
@@ -76,7 +76,7 @@ describe('revived paintings dataset', () => {
   it('keeps valid sound entries when they exist', () => {
     expect(
       pictures.every(({ sounds }) => {
-        if (!sounds?.length) {
+        if (!sounds || sounds.length === 0) {
           return true;
         }
 

@@ -1,5 +1,4 @@
 import { renderHook } from '@testing-library/react';
-import { vi } from 'vitest';
 
 import useScrollToHashOnComponentMount from './useScrollToHashOnComponentMount';
 
@@ -55,7 +54,7 @@ describe('useScrollToHashOnComponentMount', () => {
     const element = document.createElement('div');
     element.id = 'target';
     element.scrollIntoView = scrollIntoViewSpy;
-    document.body.appendChild(element);
+    document.body.append(element);
 
     renderHook(() => {
       useScrollToHashOnComponentMount();
@@ -73,7 +72,7 @@ describe('useScrollToHashOnComponentMount', () => {
 
     const element = document.createElement('div');
     element.id = 'target';
-    document.body.appendChild(element);
+    document.body.append(element);
 
     const { rerender } = renderHook(() => {
       useScrollToHashOnComponentMount();

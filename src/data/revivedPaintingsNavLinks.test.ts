@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { ROUTES } from '@/constants';
 
 import { revivedPaintingsNavLinks } from './revivedPaintingsNavLinks';

@@ -1,6 +1,7 @@
 import cn from 'classnames';
 
 import { type SocialNetwork, socialNetworkIcons } from './socialNetworks';
+
 import styles from './style.module.css';
 
 interface Props {

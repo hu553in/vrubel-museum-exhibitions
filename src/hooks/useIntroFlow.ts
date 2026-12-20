@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 const TITLE_FADE_DELAY_MS = 2750;
 const REDIRECT_DELAY_MS = 5000;
@@ -9,12 +9,12 @@ function useIntroFlow() {
   const [shouldNotFadeOutTriptihAndTitle, setShouldNotFadeOutTriptihAndTitle] = useState(true);
   const timeoutsRef = useRef<number[]>([]);
 
-  const clearScheduledTimeouts = () => {
+  const clearScheduledTimeouts = useCallback(() => {
     timeoutsRef.current.forEach(timeoutId => {
       window.clearTimeout(timeoutId);
     });
     timeoutsRef.current = [];
-  };
+  }, []);
 
   const onVideoEnded = () => {
     if (!shouldShowTriptihVideo) {
@@ -26,9 +26,7 @@ function useIntroFlow() {
     timeoutsRef.current.push(
       window.setTimeout(() => {
         setShouldNotFadeOutTriptihAndTitle(false);
-      }, TITLE_FADE_DELAY_MS)
-    );
-    timeoutsRef.current.push(
+      }, TITLE_FADE_DELAY_MS),
       window.setTimeout(() => {
         setShouldRedirectToGalos(true);
       }, REDIRECT_DELAY_MS)
@@ -39,7 +37,7 @@ function useIntroFlow() {
     () => () => {
       clearScheduledTimeouts();
     },
-    []
+    [clearScheduledTimeouts]
   );
 
   const handleWindowKeyDown = (event: KeyboardEvent) => {

@@ -6,7 +6,7 @@ import styles from './style.module.css';
 interface Props {
   label: string;
   value: boolean;
-  toggle: () => unknown;
+  toggle: () => void;
   className?: string;
 }
 

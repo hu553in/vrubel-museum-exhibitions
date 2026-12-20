@@ -1,5 +1,4 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import useAudioFragments from './useAudioFragments';
 
@@ -217,6 +216,36 @@ describe('useAudioFragments', () => {
 
     expect(getAudio(0).play).not.toHaveBeenCalled();
     expect(getAudio(0).pause).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not resurrect previous playback state when sources cycle A -> B -> A', async () => {
+    const { result, rerender } = renderHook(({ sources }) => useAudioFragments(sources), {
+      initialProps: { sources: ['first.mp3', 'second.mp3'] },
+    });
+
+    act(() => {
+      result.current.toggle(1);
+    });
+
+    await waitFor(() => {
+      expect(result.current.playingIndex).toBe(1);
+    });
+
+    rerender({ sources: ['third.mp3'] });
+    expect(result.current.playingIndex).toBe(-1);
+
+    rerender({ sources: ['first.mp3', 'second.mp3'] });
+    expect(result.current.playingIndex).toBe(-1);
+    expect(getAudio(3).play).not.toHaveBeenCalled();
+    expect(getAudio(4).play).not.toHaveBeenCalled();
+  });
+
+  it('preserves a single empty-string source entry instead of collapsing it to empty', () => {
+    const { result } = renderHook(() => useAudioFragments(['']));
+
+    expect(result.current.playingIndex).toBe(-1);
+    expect(MockAudio.instances).toHaveLength(1);
+    expect(getAudio(0).src).toBe('');
   });
 
   it('cleans up created audio elements on unmount', () => {

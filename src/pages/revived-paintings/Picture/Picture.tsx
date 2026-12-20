@@ -24,9 +24,9 @@ import {
 import styles from './style.module.css';
 
 const videoCallbackRef = (node: HTMLVideoElement | null) => node?.focus();
-const Dialog = lazy(async () => import('@/components/common/Dialog/Dialog'));
-const Magnifier = lazy(async () => import('@/components/common/Magnifier/Magnifier'));
-const SideInfoPanel = lazy(async () => import('@/components/common/SideInfoPanel/SideInfoPanel'));
+const Dialog = lazy(() => import('@/components/common/Dialog/Dialog'));
+const Magnifier = lazy(() => import('@/components/common/Magnifier/Magnifier'));
+const SideInfoPanel = lazy(() => import('@/components/common/SideInfoPanel/SideInfoPanel'));
 
 interface ActiveImageHotspot {
   name: string;

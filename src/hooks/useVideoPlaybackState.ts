@@ -27,6 +27,7 @@ function useVideoPlaybackState(props: Props) {
         playPromise.current = videoRef.current?.play();
       } else if (playPromise.current) {
         void playPromise.current
+          // oxlint-disable-next-line promise/always-return -- Fire-and-forget pause side effect.
           .then(() => {
             videoRef.current?.pause();
           })

@@ -71,6 +71,7 @@ function Galos() {
   useScrollToHashOnComponentMount();
   const ref = useRef<HTMLElement>(null);
   const { width = 0, height = 0 } = useResizeObserver({
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- usehooks-ts expects React 18 non-null RefObject.
     ref: ref as RefObject<HTMLElement>,
   });
 
@@ -118,12 +119,7 @@ function Galos() {
           }}
         />
       ))}
-      <div
-        className={styles['overlayMain']}
-        style={{
-          ...(galosLayout.main ?? {}),
-        }}
-      />
+      <div className={styles['overlayMain']} style={galosLayout.main ?? {}} />
       <div className={styles['overlayCircle']} style={galosLayout.circle ?? {}} />
       <div className={styles['overlayInfoBlock']} style={galosLayout.infoBlock ?? {}}>
         <animated.h2 className={styles['overlayTitle']} style={textAnimationStyle}>

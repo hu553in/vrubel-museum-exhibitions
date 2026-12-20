@@ -6,6 +6,7 @@ import useImageLoadingState from '@/hooks/useImageLoadingState';
 import left from './assets/images/left.webp';
 import middle from './assets/images/middle.webp';
 import right from './assets/images/right.webp';
+
 import styles from './style.module.css';
 
 interface Props {

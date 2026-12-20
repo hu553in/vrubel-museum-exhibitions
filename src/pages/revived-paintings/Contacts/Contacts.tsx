@@ -6,6 +6,7 @@ import { contactBuildings } from '@/data/contactBuildings';
 import useImageLoadingState from '@/hooks/useImageLoadingState';
 
 import buyTicket from './assets/images/buy-ticket.webp';
+
 import styles from './style.module.css';
 
 const mapSrc =

@@ -5,13 +5,13 @@ import Loading from '@/components/common/Loading/Loading';
 import { ROUTES } from '@/constants';
 import HeaderFooterLayout from '@/layouts/revived-paintings/HeaderFooter/HeaderFooterLayout';
 
-const Intro = lazy(async () => import('@/pages/revived-paintings/Intro/Intro'));
-const Galos = lazy(async () => import('@/pages/revived-paintings/Galos/Galos'));
-const About = lazy(async () => import('@/pages/revived-paintings/About/About'));
-const Catalogue = lazy(async () => import('@/pages/revived-paintings/Catalogue/Catalogue'));
-const Picture = lazy(async () => import('@/pages/revived-paintings/Picture/Picture'));
-const Contacts = lazy(async () => import('@/pages/revived-paintings/Contacts/Contacts'));
-const Account = lazy(async () => import('@/pages/revived-paintings/Account/Account'));
+const Intro = lazy(() => import('@/pages/revived-paintings/Intro/Intro'));
+const Galos = lazy(() => import('@/pages/revived-paintings/Galos/Galos'));
+const About = lazy(() => import('@/pages/revived-paintings/About/About'));
+const Catalogue = lazy(() => import('@/pages/revived-paintings/Catalogue/Catalogue'));
+const Picture = lazy(() => import('@/pages/revived-paintings/Picture/Picture'));
+const Contacts = lazy(() => import('@/pages/revived-paintings/Contacts/Contacts'));
+const Account = lazy(() => import('@/pages/revived-paintings/Account/Account'));
 
 function withSuspense(children: ReactNode) {
   return <Suspense fallback={<Loading />}>{children}</Suspense>;

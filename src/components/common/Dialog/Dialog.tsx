@@ -30,7 +30,10 @@ function Dialog(props: Props) {
     initialFocusRef,
   } = props;
   const hiddenTitleId = useId();
-  const dialogLabelledBy = labelledBy ?? hiddenTitleId;
+  const hasLabelledBy = labelledBy !== undefined && labelledBy !== '';
+  const hasDescribedBy = describedBy !== undefined && describedBy !== '';
+  const hasDescription = description !== undefined && description !== '';
+  const dialogLabelledBy = hasLabelledBy ? labelledBy : hiddenTitleId;
 
   return (
     <DialogPrimitive.Root
@@ -46,7 +49,7 @@ function Dialog(props: Props) {
         <DialogPrimitive.Content
           asChild
           aria-labelledby={dialogLabelledBy}
-          aria-describedby={describedBy}
+          aria-describedby={hasDescribedBy ? describedBy : undefined}
           onOpenAutoFocus={event => {
             if (!initialFocusRef?.current) {
               return;
@@ -59,11 +62,11 @@ function Dialog(props: Props) {
           <aside className={panelClassName}>
             <DialogPrimitive.Title
               className='srOnly'
-              {...(!labelledBy ? { id: hiddenTitleId } : {})}
+              {...(hasLabelledBy ? {} : { id: hiddenTitleId })}
             >
               {title}
             </DialogPrimitive.Title>
-            {description && !describedBy ? (
+            {hasDescription && !hasDescribedBy ? (
               <DialogPrimitive.Description className='srOnly'>
                 {description}
               </DialogPrimitive.Description>

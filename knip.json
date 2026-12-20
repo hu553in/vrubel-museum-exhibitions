@@ -1,4 +1,5 @@
 {
   "$schema": "./node_modules/knip/schema.json",
-  "ignoreDependencies": ["@commitlint/cli"]
+  "ignoreBinaries": ["actionlint"],
+  "ignoreDependencies": ["eslint-plugin-testing-library", "jsdom"]
 }

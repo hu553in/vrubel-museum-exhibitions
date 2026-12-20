@@ -88,6 +88,7 @@ function FullSizeVideo(props: Props) {
   ) : (
     <>
       {loading && <Loading />}
+      {/* oxlint-disable-next-line jsx-a11y/media-has-caption -- Ambient museum painting videos have no spoken dialogue to caption. */}
       <video
         className={styles['fullSizeVideo']}
         autoPlay={autoPlay}

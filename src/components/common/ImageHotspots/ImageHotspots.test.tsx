@@ -43,4 +43,24 @@ describe('ImageHotspots', () => {
 
     expect(image).toHaveStyle({ width: '300px', height: '150px' });
   });
+
+  it('renders provided hotspots positioned by their percentage coordinates', () => {
+    const parentElement = document.createElement('div');
+    Object.defineProperty(parentElement, 'clientWidth', { value: 300 });
+    Object.defineProperty(parentElement, 'clientHeight', { value: 200 });
+
+    render(
+      <ImageHotspots
+        parentElement={parentElement}
+        src='/image.webp'
+        alt='Картина'
+        imageHotspots={[{ x: 25, y: 75, content: <span>Фрагмент</span> }]}
+      />
+    );
+
+    const hotspotContent = screen.getByText('Фрагмент');
+
+    expect(hotspotContent).toBeInTheDocument();
+    expect(hotspotContent.parentElement).toHaveStyle({ left: '25%', top: '75%' });
+  });
 });

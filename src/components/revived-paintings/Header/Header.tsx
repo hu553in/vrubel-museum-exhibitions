@@ -11,7 +11,7 @@ import { revivedPaintingsNavLinks } from '@/data/revivedPaintingsNavLinks';
 
 import styles from './style.module.css';
 
-const SideMenu = lazy(async () => import('@/components/common/SideMenu/SideMenu'));
+const SideMenu = lazy(() => import('@/components/common/SideMenu/SideMenu'));
 
 interface Props {
   className?: string;

@@ -9,6 +9,7 @@ import useImageLoadingState from '@/hooks/useImageLoadingState';
 
 import first from './assets/images/first.webp';
 import second from './assets/images/second.webp';
+
 import styles from './style.module.css';
 
 function Main() {

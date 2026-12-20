@@ -9,6 +9,7 @@ function useAudioFragments(sources: string[]) {
   const audioElementsRef = useRef<HTMLAudioElement[]>([]);
   const [playingIndex, setPlayingIndex] = useState(-1);
   const sourcesKey = sources.join('\0');
+  // oxlint-disable-next-line react-hooks/exhaustive-deps, react-hooks/memo-dependencies -- Stabilize source list reference by serialized content.
   const stableSources = useMemo(() => sources, [sourcesKey]);
 
   useEffect(() => {
@@ -20,6 +21,7 @@ function useAudioFragments(sources: string[]) {
     });
 
     audioElementsRef.current = audioElements;
+    // oxlint-disable-next-line react-hooks/set-state-in-effect -- Reset active fragment when recreating audio elements for new sources.
     setPlayingIndex(-1);
 
     return () => {

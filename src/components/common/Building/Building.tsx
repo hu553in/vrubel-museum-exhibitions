@@ -4,8 +4,8 @@ import styles from './style.module.css';
 
 export interface Props {
   logo: string;
-  onLogoLoad: () => unknown;
-  onLogoError: () => unknown;
+  onLogoLoad: () => void;
+  onLogoError: () => void;
   name: string;
   address: string;
   busStops: readonly string[];

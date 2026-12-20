@@ -13,6 +13,7 @@ function Map(props: Props) {
 
   return (
     <div className={cn(styles['mapWrapper'], wrapperClassName)}>
+      {/* oxlint-disable-next-line react/iframe-missing-sandbox -- Yandex Map Widget requires scripts with its own origin. */}
       <iframe
         title='Интерактивная карта музея'
         src={src}

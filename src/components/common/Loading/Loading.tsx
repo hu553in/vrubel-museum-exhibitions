@@ -9,6 +9,7 @@ function Loading() {
     <Portal>
       <RemoveScroll>
         <div className={styles['loading']}>
+          {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- Loading overlay is a status live region, not a form calculation output. */}
           <div className={styles['status']} role='status' aria-live='polite' aria-busy='true'>
             <span className='srOnly'>Загрузка</span>
           </div>

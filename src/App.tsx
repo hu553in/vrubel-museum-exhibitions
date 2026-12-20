@@ -4,9 +4,9 @@ import { Navigate, Route, Routes } from 'react-router';
 import Loading from '@/components/common/Loading/Loading';
 import { ROUTES } from '@/constants';
 
-const Main = lazy(async () => import('@/pages/main/Main/Main'));
+const Main = lazy(() => import('@/pages/main/Main/Main'));
 const RevivedPaintings = lazy(
-  async () => import('@/components/revived-paintings/RevivedPaintings/RevivedPaintings')
+  () => import('@/components/revived-paintings/RevivedPaintings/RevivedPaintings')
 );
 
 function App() {

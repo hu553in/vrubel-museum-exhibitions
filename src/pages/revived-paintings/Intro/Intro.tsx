@@ -9,6 +9,7 @@ import useIntroFlow from '@/hooks/useIntroFlow';
 
 import triptihMp4 from './assets/videos/triptih.mp4';
 import triptihWebm from './assets/videos/triptih.webm';
+
 import styles from './style.module.css';
 
 const triptihVideoSources = [

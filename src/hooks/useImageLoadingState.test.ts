@@ -147,6 +147,24 @@ describe('useImageLoadingState', () => {
     expect(result.current.loading).toBe(true);
   });
 
+  it('does not resurrect loaded state when itemsCount cycles A -> B -> A', () => {
+    const { result, rerender } = renderHook(({ itemsCount }) => useImageLoadingState(itemsCount), {
+      initialProps: { itemsCount: 1 },
+    });
+
+    act(() => {
+      result.current.markImageAsLoaded(0);
+    });
+
+    expect(result.current.loading).toBe(false);
+
+    rerender({ itemsCount: 2 });
+    expect(result.current.loading).toBe(true);
+
+    rerender({ itemsCount: 1 });
+    expect(result.current.loading).toBe(true);
+  });
+
   it('fresh handler pairs respect reset after tracked item count changes', () => {
     const { result, rerender } = renderHook(({ itemsCount }) => useImageLoadingState(itemsCount), {
       initialProps: { itemsCount: 1 },
